@@ -1,0 +1,137 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Uganda Tourism Attraction Review Form">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uganda Tourism Review Form</title>
+
+   <link rel="stylesheet" href="styles/styles.css">
+    <script src="scripts/review.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Uganda Tourism Attraction Review</h1>
+</header>
+
+<main>
+    <form method="get" action="review.html">
+
+        <!-- Tourist Attraction -->
+        <label for="product">
+            Tourist Attraction <span aria-label="required">*</span>
+        </label>
+
+        <select id="product" name="product" required>
+            <option value="">Select an Attraction</option>
+        </select>
+
+        <!-- Rating -->
+        <fieldset>
+            <legend>Overall Rating *</legend>
+
+            <label>
+                <input type="radio" name="rating" value="1" required>
+                ★
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="2">
+                ★★
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="3">
+                ★★★
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="4">
+                ★★★★
+            </label>
+
+            <label>
+                <input type="radio" name="rating" value="5">
+                ★★★★★
+            </label>
+        </fieldset>
+
+        <!-- Date -->
+        <label for="visitDate">
+            Date of Visit <span aria-label="required">*</span>
+        </label>
+
+        <input
+            type="date"
+            id="visitDate"
+            name="visitDate"
+            required
+        >
+
+        <!-- Features -->
+        <fieldset>
+            <legend>Features You Enjoyed</legend>
+
+            <label>
+                <input type="checkbox" name="features" value="Wildlife">
+                Wildlife
+            </label>
+
+            <label>
+                <input type="checkbox" name="features" value="Scenery">
+                Scenery
+            </label>
+
+            <label>
+                <input type="checkbox" name="features" value="Photography">
+                Photography
+            </label>
+
+            <label>
+                <input type="checkbox" name="features" value="Adventure">
+                Adventure
+            </label>
+
+            <label>
+                <input type="checkbox" name="features" value="Culture">
+                Culture
+            </label>
+        </fieldset>
+
+        <!-- Written Review -->
+        <label for="review">
+            Written Review
+        </label>
+
+        <textarea
+            id="review"
+            name="review"
+            rows="5"
+            placeholder="Share your experience..."
+        ></textarea>
+
+        <!-- User Name -->
+        <label for="username">
+            Your Name (Optional)
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your name"
+        >
+
+        <!-- Submit -->
+        <input type="submit" value="Submit Review">
+
+    </form>
+</main>
+
+<footer>
+    <p>&copy; 2026 Uganda Tourism | WDD 131 Product Review Form</p>
+</footer>
+
+</body>
+</html>  

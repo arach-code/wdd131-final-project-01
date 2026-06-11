@@ -5,72 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Site Plan - Uganda Tourism</title>
 
-<style>
-body{
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    line-height: 1.6;
-    background:#f4f4f4;
-    color:#222;
-}
-
-h1, h2, h3{
-    font-family: Georgia, serif;
-    color:#006400;
-}
-
-section{
-    background:white;
-    padding:18px;
-    margin-bottom:20px;
-    border-radius:10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-}
-
-.color-box{
-    display:inline-block;
-    width:20px;
-    height:20px;
-    margin-right:8px;
-    border:1px solid #000;
-}
-
-.green{background:#006400;}
-.gold{background:#FFD700;}
-.blue{background:#1E90FF;}
-
-svg{
-    width:100%;
-    max-width:900px;
-    background:#fff;
-    border:1px solid #ccc;
-    border-radius:10px;
-}
-</style>
+<!-- EXTERNAL CSS -->
+<link rel="stylesheet" href="../styles/styles.css">
 </head>
 
 <body>
 
-<h1>Site Plan: Uganda Tourism Website</h1>
+<header>
+    <div class="header-container">
+        <img src="../images/pearl-of-africa-logo.png" alt="Pearl of Africa Logo" class="logo">
 
-<section id="site-name">
+        <div class="title">
+            <h1>Uganda Tourism</h1>
+            <p>Site Plan Document</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="../home.html">Home</a>
+        <a href="../discover.html">Discover</a>
+        <a href="../form.html">Review Form</a>
+        <a href="../review.html">Reviews</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../references.html">References</a>
+        <a href="siteplan.html">Site Plan</a>
+    </nav>
+</header>
+
+<main>
+
+<section>
 <h2>1. Site Name</h2>
-<h3>Wireframe</h3>
-<img src="images/uganda whild life wire frame.png" alt="uganda whild life wire frame" width="100%">
+<img src="../images/uganda whild life wire frame.png" alt="Uganda wildlife wireframe" style="width:100%; border-radius:10px;">
 <p><strong>Uganda Tourism Guide</strong></p>
 <p>
-The site name “Uganda Tourism Guide” was chosen because it clearly represents the purpose of the website.
-It is simple, memorable, and communicates that the site provides tourism information about Uganda.
+The site name “Uganda Tourism Guide” represents a tourism information website about Uganda.
+It is simple, clear, and easy to remember.
 </p>
 <p><strong>Optional domain:</strong> ugandatourismguide.com</p>
 </section>
 
-<section id="purpose">
+<section>
 <h2>2. Site Purpose</h2>
 <p>
-The purpose of this website is to inform visitors about tourist attractions in Uganda.
-It will showcase national parks, lakes, rivers, and cultural sites using images and descriptions.
-It will also include a contact form for inquiries and travel assistance.
+The website provides information about Uganda’s tourism attractions including national parks, wildlife, lakes, rivers, and cultural heritage.
+It also allows users to submit reviews and contact the site for inquiries.
 </p>
 </section>
 
@@ -78,76 +57,44 @@ It will also include a contact form for inquiries and travel assistance.
 <h2>3. Scenarios</h2>
 <ul>
 <li>What are the best tourist attractions in Uganda?</li>
-<li>Which national parks offer the best wildlife safaris?</li>
-<li>How can I contact a Uganda travel guide?</li>
+<li>Which national parks offer wildlife safaris?</li>
+<li>How can I contact a Uganda tour guide?</li>
 </ul>
 </section>
 
 <section>
 <h2>4. Color Scheme</h2>
-<p><span class="color-box green"></span> #006400 – Headings, navigation, branding</p>
-<p><span class="color-box gold"></span> #FFD700 – Buttons and highlights</p>
-<p><span class="color-box blue"></span> #1E90FF – Links and interactive elements</p>
+<p>Green (#006400) – Branding and headings</p>
+<p>Gold (#FFD700) – Highlights and buttons</p>
+<p>Blue (#1E90FF) – Links and accents</p>
 </section>
 
 <section>
 <h2>5. Typography</h2>
 <ul>
-<li><strong>Arial</strong> – Body text (clean and readable)</li>
-<li><strong>Georgia</strong> – Headings (formal and elegant look)</li>
+<li>Arial – Body text</li>
+<li>Georgia – Headings</li>
 </ul>
 </section>
 
-<section id="wireframes">
-<h2>6. Wireframes (Mobile + Desktop)</h2>
+<section>
+<h2>6. Wireframes</h2>
 
-<svg viewBox="0 0 900 420">
-
-<!-- MOBILE FRAME -->
-<rect x="20" y="20" width="260" height="360" fill="#f9f9f9" stroke="#333"/>
-<text x="30" y="50" font-size="12">MOBILE VIEW</text>
-
-<rect x="35" y="70" width="230" height="40" fill="#ddd"/>
-<text x="45" y="95" font-size="10">Header / Logo</text>
-
-<rect x="35" y="120" width="230" height="90" fill="#eee"/>
-<text x="45" y="170" font-size="10">Hero Image</text>
-
-<rect x="35" y="220" width="230" height="70" fill="#ddd"/>
-<text x="45" y="260" font-size="10">Content Cards</text>
-
-<rect x="35" y="300" width="230" height="50" fill="#eee"/>
-<text x="45" y="330" font-size="10">Footer</text>
-
-<!-- DESKTOP FRAME -->
-<rect x="320" y="20" width="560" height="360" fill="#f9f9f9" stroke="#333"/>
-<text x="330" y="50" font-size="12">DESKTOP VIEW</text>
-
-<rect x="330" y="70" width="540" height="45" fill="#ddd"/>
-<text x="340" y="98" font-size="10">Header + Navigation</text>
-
-<rect x="330" y="125" width="540" height="110" fill="#eee"/>
-<text x="340" y="185" font-size="10">Hero Section (Full Width Image)</text>
-
-<rect x="330" y="245" width="170" height="80" fill="#ddd"/>
-<rect x="510" y="245" width="170" height="80" fill="#ddd"/>
-<rect x="690" y="245" width="170" height="80" fill="#ddd"/>
-
-<text x="340" y="290" font-size="10">3 Column Layout</text>
-
-<rect x="330" y="335" width="540" height="35" fill="#eee"/>
-<text x="340" y="358" font-size="10">Footer</text>
-
-</svg>
+<img src="../images/uganda whild life wire frame.png" alt="Wireframe Mobile and Desktop" style="width:100%; border-radius:10px;">
 </section>
 
 <section>
 <h2>7. Notes</h2>
 <p>
-This site plan will guide the development of a responsive tourism website using HTML, CSS, and JavaScript.
-It emphasizes usability, accessibility, mobile-first design, and clean visual structure.
+This site plan follows a responsive design approach using HTML, CSS, and JavaScript. It focuses on usability, accessibility, and mobile-first design.
 </p>
 </section>
+
+</main>
+
+<footer>
+<p>© 2026 Uganda Tourism</p>
+</footer>
 
 </body>
 </html>
