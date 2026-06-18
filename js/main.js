@@ -1,81 +1,158 @@
-const year = document.querySelector("#year");
+document.addEventListener("DOMContentLoaded", () => {
 
-if(year){
-    year.textContent = new Date().getFullYear();
-}
+    /* =========================
+       YEAR DISPLAY (DOM + OBJECT)
+    ========================= */
+    const footerYear = document.querySelector("#year");
 
-const menuBtn = document.querySelector("#menuBtn");
-const nav = document.querySelector("#nav");
+    const siteData = {
+        name: "Discover Uganda",
+        country: "Uganda",
+        currency: "UGX"
+    };
 
-if(menuBtn){
-    menuBtn.addEventListener("click", () => {
-        nav.classList.toggle("show");
-    });
-}
+    if (footerYear) {
+        footerYear.textContent = new Date().getFullYear();
+    }
 
-const modeBtn = document.querySelector("#mode");
+    console.log(`Welcome to ${siteData.name} - ${siteData.country}`);
 
-if(localStorage.getItem("theme") === "dark"){
-    document.body.classList.add("dark");
-}
+    /* =========================
+       MOBILE MENU (DOM + EVENT)
+    ========================= */
+    const menuBtn = document.querySelector("#menuBtn");
+    const nav = document.querySelector("nav");
 
-if(modeBtn){
-    modeBtn.addEventListener("click", () => {
+    if (menuBtn && nav) {
+        menuBtn.addEventListener("click", () => {
+            nav.classList.toggle("show");
+        });
+    }
 
-        document.body.classList.toggle("dark");
+    /* =========================
+       DARK MODE (LOCAL STORAGE + CONDITIONAL)
+    ========================= */
+    const modeBtn = document.querySelector("#mode");
 
-        if(document.body.classList.contains("dark")){
-            localStorage.setItem("theme","dark");
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    if (modeBtn) {
+        modeBtn.addEventListener("click", () => {
+            const isDark = document.body.classList.toggle("dark");
+
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        });
+    }
+
+    /* =========================
+       CONDITIONAL FEATURE (VISITOR MESSAGE BOOST)
+    ========================= */
+    const hour = new Date().getHours();
+    const messageBox = document.querySelector("#visit-message");
+
+    if (messageBox) {
+        let greeting = "";
+
+        if (hour < 12) {
+            greeting = "Good Morning 🌅";
+        } else if (hour < 18) {
+            greeting = "Good Afternoon ☀️";
         } else {
-            localStorage.setItem("theme","light");
+            greeting = "Good Evening 🌙";
         }
-    });
-}
 
-const attractions = [
-{
-    name:"Murchison Falls",
-    image:"images/murchison.jpg"
-},
-{
-    name:"Bwindi Forest",
-    image:"images/bwindi.jpg"
-},
-{
-    name:"Source of the Nile",
-    image:"images/nile.jpg"
-}
-];
-
-const cards = document.querySelector("#cards");
-
-if(cards){
-
-    attractions.forEach(place => {
-
-        cards.innerHTML += `
-        <section class="card">
-            <h3>${place.name}</h3>
-            <img src="${place.image}"
-                 alt="${place.name}"
-                 loading="lazy">
-        </section>
+        messageBox.innerHTML = `
+            <p class="time-greeting">${greeting}, welcome to Uganda!</p>
         `;
-    });
-}
+    }
 
-const form = document.querySelector("#contactForm");
+    /* =========================
+       ATTRACTIONS (ARRAY + OBJECT + TEMPLATE LITERALS)
+    ========================= */
+    const attractions = [
+        {
+            name: "Murchison Falls National Park",
+            image: "images/murchison.jpg"
+        },
+        {
+            name: "Bwindi Impenetrable Forest",
+            image: "images/bwindi.jpg"
+        },
+        {
+            name: "Source of the Nile",
+            image: "images/nile.jpg"
+        }
+    ];
 
-if(form){
+    const cards = document.querySelector("#cards");
 
-    form.addEventListener("submit", (e)=>{
+    if (cards) {
+        cards.innerHTML = attractions.map(place => `
+            <section class="card">
+                <h3>${place.name}</h3>
+                <img src="${place.image}" alt="${place.name}" loading="lazy">
+            </section>
+        `).join("");
+    }
 
+    /* =========================
+       CONTACT FORM (DOM + FUNCTION + TEMPLATE LITERAL)
+    ========================= */
+    const form = document.querySelector("#contactForm");
+    const output = document.querySelector("#output");
+
+    function handleFormSubmit(e) {
         e.preventDefault();
 
-        const name =
-        document.querySelector("#name").value;
+        const name = document.querySelector("#name")?.value.trim() || "Visitor";
 
-        document.querySelector("#output").textContent =
-        `Thank you ${name}, your message has been received!`;
-    });
-}
+        if (output) {
+            output.innerHTML = `
+                <p class="success">
+                    Thank you <strong>${name}</strong>, your message has been received!
+                </p>
+            `;
+        }
+
+        form.reset();
+    }
+
+    if (form) {
+        form.addEventListener("submit", handleFormSubmit);
+    }
+
+    /* =========================
+       LEAFLET MAP (SAFE LOAD + ARRAY + LOOP)
+    ========================= */
+    if (typeof L !== "undefined") {
+
+        const mapElement = document.querySelector("#uganda-map");
+
+        if (mapElement) {
+
+            const map = L.map("uganda-map").setView([1.3733, 32.2903], 6);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "&copy; OpenStreetMap contributors"
+            }).addTo(map);
+
+            const locations = [
+                { name: "Bwindi Impenetrable Forest", coords: [0.4092, 29.8730] },
+                { name: "Murchison Falls National Park", coords: [2.2950, 31.5556] },
+                { name: "Queen Elizabeth National Park", coords: [0.0433, 31.3750] },
+                { name: "Source of the Nile (Jinja)", coords: [0.4386, 33.1998] }
+            ];
+
+            locations.forEach(loc => {
+                L.marker(loc.coords)
+                    .addTo(map)
+                    .bindPopup(loc.name);
+            });
+        }
+    }
+
+});

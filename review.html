@@ -2,30 +2,56 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Review submission confirmation page">
+    <meta name="description" content="Review submission confirmation page for Uganda Tourism">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Submitted | Uganda Tourism</title>
+
+    <title>Thank You | Uganda Tourism</title>
 
     <link rel="stylesheet" href="styles/styles.css">
     <script src="scripts/review.js" defer></script>
 </head>
+
 <body>
 
-<header>
-    <h1>Thank You for Your Review!</h1>
+<header class="site-header">
+
+    <div class="logo-container">
+        <img src="images/pearl-of-africa-logo.png" alt="Pearl of Africa Logo" class="logo">
+
+        <div>
+            <h1>Thank You!</h1>
+            <p class="tagline">Your feedback matters 🌍</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="discover.html">Discover</a>
+        <a href="form.html">Review Form</a>
+        <a href="review.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+        <a href="references.html">References</a>
+        <a href="siteplan/siteplan.html">Site Plan</a>
+    </nav>
+
 </header>
 
 <main>
 
-    <section class="confirmation">
+<section class="confirmation-section">
+
+    <div class="confirmation-card">
+
+        <div class="success-badge">✔ Success</div>
+
         <h2>Review Submitted Successfully</h2>
 
-        <p>
+        <p class="confirmation-text">
             Thank you for sharing your experience with Uganda Tourism attractions.
         </p>
 
-        <p>
-            Your feedback helps other travelers discover amazing destinations.
+        <p class="confirmation-text">
+            Your feedback helps other travelers discover the beauty of the Pearl of Africa.
         </p>
 
         <div class="review-counter">
@@ -33,15 +59,18 @@
             <p id="reviewCount">0</p>
         </div>
 
-        <a href="form.html" class="button">
+        <a href="form.html" class="btn-primary">
             Submit Another Review
         </a>
-    </section>
+
+    </div>
+
+</section>
 
 </main>
 
 <footer>
-    <p>&copy; 2026 Uganda Tourism | WDD 131 Product Review Form</p>
+    <p>&copy; 2026 Discover Uganda | Pearl of Africa Tourism</p>
 </footer>
 
 </body>
